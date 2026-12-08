@@ -4,36 +4,47 @@
   --color-text: hsl(0, 0%, 7%);
   --color-muted: #000000;
   --color-border: #ddd;
-  --color-primary: #9c27b0;
-  --color-primary-dark: #8b2baf;
-  --color-primary-light: #a148c4;
+  --color-primary: #8e20f5;
+  --color-primary-dark: #9900ff;
+  --color-primary-light: #a569f5;
   --color-error: #e53935;
   --color-success: #43a047;
   --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.06);
-  --shadow-focus: 0 0 0 3px rgba(156, 39, 176, 0.15);
+  --shadow-focus: 0 0 0 3px rgba(154, 2, 255, 0.15);
   --card-color-servers: #e69706;
   --card-color-ai: #ff0000;
   --card-color-dev: #27ae60;
+  --color-primary-rgb: 142, 32, 245;
+  --color-success-rgb: 67, 160, 71;
+  --color-error-rgb: 229, 57, 53;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #121212;
-    --color-text: #ffffff;
-    --color-muted: #ffffff;
-    --color-border: #333;
-    --color-primary: #ba68c8;
-    --color-primary-dark: #9c27b0;
-    --color-primary-light: #d185ff;
-    --color-error: #ef5350;
-    --color-success: #66bb6a;
-    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.3);
-    --shadow-focus: 0 0 0 3px rgba(186, 104, 200, 0.3);
-    --card-color-dev: #39cc7d;
-    --card-color-servers: #e69706;
-    --card-color-ai: #ff0000;
-  }
+html.dark {
+  --color-bg: #111827;
+  --color-text: #f3f4f6;
+  --color-muted: #9ca3af;
+  --color-border: #374151;
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.theme-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.theme-btn:hover {
+  background-color: rgba(124, 58, 237, 0.1);
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -55,7 +66,7 @@ body {
   top: -40px; /* Прячем за верхней границей экрана */
   left: 0;
   background-color: #fff; /* Белый фон, чтобы перекрывать контент */
-  color: #b852e0; /* Чёрный текст */
+  color: #a200ff; /* Чёрный текст */
   padding: 8px 16px; /* Отступы внутри ссылки */
   z-index: 9999; /* Поверх всего остального */
   text-decoration: none; /* Убираем подчёркивание по умолчанию */
@@ -64,7 +75,7 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid #ae00ff;
+  outline: 3px solid #8400ff;
   outline-offset: 4px;
 }
 
@@ -77,15 +88,15 @@ body {
 @keyframes titleGlow {
   0% {
     opacity: 0.6;
-    text-shadow: 0 0 4px rgba(156, 39, 176, 0.4);
+    text-shadow: 0 0 4px rgba(117, 15, 212, 0.89);
   }
   50% {
     opacity: 1;
-    text-shadow: 0 0 8px rgba(156, 39, 176, 0.7);
+    text-shadow: 0 0 8px rgba(125, 6, 236, 0.7);
   }
   100% {
     opacity: 0.6;
-    text-shadow: 0 0 4px rgba(156, 39, 176, 0.4);
+    text-shadow: 0 0 4px rgba(119, 10, 245, 0.4);
   }
 }
 @keyframes fadeInUp {
@@ -115,7 +126,7 @@ h2 {
   padding-bottom: 8px;
   margin-top: 32px;
   position: relative;
-  display: inline-block; /* чтобы ширина была по тексту */
+  display: inline-block;
 }
 h2::after {
   content: "";
@@ -312,21 +323,10 @@ p {
   }
 }
 .gallery-section__title {
-  animation: fadeInUp 0.8s ease 0.3s both;
+  animation: fadeInUp 0.8s ease 0.4s both;
 }
 
-.gallery-wrapper {
-  display: grid;
-  gap: 2rem;
-  overflow: visible; /* Чтобы тени не обрезались при движении */
-  grid-template-columns: repeat(2, 1fr);
-  grid-template-areas: "header header" "big    small1" "big    small2" "small3 small4";
-}
-
-/* Карточка: анимация наведения именно тут */
 .card {
-  text-decoration: none;
-  color: inherit;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -334,123 +334,51 @@ p {
   position: relative;
   overflow: hidden;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease;
-  animation: fadeInUp 0.8s ease-out;
   background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
-}
-.card:hover::after {
-  transform: skewX(-35deg) translateX(6px);
+  border: 1px solid;
+  /* Начальное состояние — обязательно */
+  animation: fadeInUp 0.8s cubic-bezier(0.25, 1, 0.5, 1) backwards;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease;
 }
 .card:hover {
   transform: translateY(-12px) scale(1.03);
   box-shadow: 0 20px 30px rgba(0, 0, 0, 0.18);
 }
-
-.area-big {
-  grid-area: big;
-  align-self: stretch;
-  min-height: 100px;
+.card:hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  transform: skewX(-35deg) translateX(6px);
 }
 
-.area-small1 {
-  grid-area: small1;
-  min-height: 100px;
-}
-
-.area-small2 {
-  grid-area: small2;
-  min-height: 100px;
-}
-
-.area-small3 {
-  grid-area: small3;
-  min-height: 100px;
-}
-
-.area-small4 {
-  grid-area: small4;
-  min-height: 100px;
-}
-
-.card-inner {
-  height: 100%;
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  z-index: 1;
-}
-
-.card-small .card-inner {
-  padding: 1.5rem;
-}
-
-.card h3 {
-  margin: 0 0 0.5rem 0;
-  color: var(--color-text);
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
-.card p {
-  margin: 0;
-  color: var(--color-muted);
-  line-height: 1.5;
-}
-
-/* Расставляем задержки, чтобы шла волна */
-.area-big {
-  animation-delay: 0.3s;
-}
-
-.area-small1 {
-  animation-delay: 0.4s;
-}
-
-.area-small2 {
+/* ВОЛНА: большая карточка — первая, остальные — по очереди */
+.card:nth-child(1) {
   animation-delay: 0.5s;
 }
 
-.area-small3 {
+.card:nth-child(2) {
   animation-delay: 0.6s;
 }
 
-.area-small4 {
+.card:nth-child(3) {
   animation-delay: 0.7s;
 }
 
-/* Цветные рамки для строк */
-.area-big,
-.area-small1,
-.area-small2,
-.area-small3,
-.area-small4 {
-  border: 2px solid var(--color-primary, #834ae6);
-  border-radius: 8px;
+.card:nth-child(4) {
+  animation-delay: 0.8s;
 }
 
-@media (max-width: 768px) {
-  .gallery-wrapper {
-    grid-template-areas: "header" "big" "small1" "small2" "small3" "small4";
-    grid-template-columns: 1fr;
-  }
-  .area-big,
-  .area-small1,
-  .area-small2,
-  .area-small3,
-  .area-small4 {
-    min-height: auto;
-    padding: 1.5rem;
-  }
+.card:nth-child(5) {
+  animation-delay: 0.9s;
 }
+
+/* На мобильных — сразу видно, без анимации */
 @media (max-width: 768px) {
-  .area-big,
-  .area-small1,
-  .area-small2,
-  .area-small3,
-  .area-small4 {
+  .card {
     opacity: 1;
+    transform: none;
     animation: none;
   }
 }
@@ -493,14 +421,17 @@ p {
   transform: translateY(-12px) scale(1.03);
   box-shadow: 0 20px 30px rgba(0, 0, 0, 0.18);
 }
+.company-card--dev::after {
+  background-color: var(--card-color-dev);
+}
 .company-card--servers::after {
   background-color: var(--card-color-servers);
 }
 .company-card--ai::after {
   background-color: var(--card-color-ai);
 }
-.company-card--dev::after {
-  background-color: var(--card-color-dev);
+.company-card--dev {
+  border-top: 6px solid var(--card-color-dev);
 }
 .company-card--servers {
   border-top: 6px solid var(--card-color-servers);
@@ -508,14 +439,13 @@ p {
 .company-card--ai {
   border-top: 6px solid var(--card-color-ai);
 }
-.company-card--dev {
-  border-top: 6px solid var(--card-color-dev);
-}
 
 .company-card__image {
   width: 100%;
   height: 180px;
   display: block;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 
 .company-card__title {
@@ -634,21 +564,8 @@ tr:hover {
   border-radius: 8px;
 }
 
-.contact-form__help-text {
-  text-align: center;
-  margin-bottom: 16px;
-  font-size: 18px;
-  color: var(--color-text);
-  font-weight: 600;
-}
-
-.contact-form__body {
-  max-width: 500px;
-  margin: 0 auto;
-}
-
-.contact-form {
-  animation: fadeInUp 0.8s ease 0.8s both;
+.section-title {
+  animation: fadeInUp 0.8s ease 1s both;
 }
 
 .contact-form__group {
@@ -695,25 +612,53 @@ tr:hover {
   box-shadow: 0 0 0 3px rgba(var(--color-error), 0.12);
 }
 
+#contact-form input,
+#contact-form textarea {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+#contact-form input:focus,
+#contact-form textarea:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+  outline: none;
+}
+#contact-form input:not(:-moz-placeholder):invalid, #contact-form textarea:not(:-moz-placeholder):invalid {
+  border-color: #e53935;
+  box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.12);
+}
+#contact-form input:not(:placeholder-shown):invalid,
+#contact-form textarea:not(:placeholder-shown):invalid {
+  border-color: #e53935;
+  box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.12);
+}
+#contact-form input:not(:-moz-placeholder):valid, #contact-form textarea:not(:-moz-placeholder):valid {
+  border-color: #4caf50;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.12);
+}
+#contact-form input:not(:placeholder-shown):valid,
+#contact-form textarea:not(:placeholder-shown):valid {
+  border-color: #4caf50;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.12);
+}
+
 .contact-form__error {
-  display: block;
+  display: none;
   margin-top: 6px;
   font-size: 13px;
   color: var(--color-error);
-  max-height: 0;
-  overflow: hidden;
   opacity: 0;
-  transition: max-height 0.3s ease, opacity 0.3s ease;
+  transform: translateY(-4px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
-
 .contact-form__input:invalid:not(:-moz-placeholder) + .contact-form__error {
-  max-height: 40px;
+  display: block;
   opacity: 1;
+  transform: translateY(0);
 }
-
 .contact-form__input:invalid:not(:placeholder-shown) + .contact-form__error {
-  max-height: 40px;
+  display: block;
   opacity: 1;
+  transform: translateY(0);
 }
 
 .contact-form__submit {
@@ -727,15 +672,15 @@ tr:hover {
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(139, 43, 175, 0.25);
+  box-shadow: 0 4px 12px rgba(207, 4, 156, 0.25);
 }
 .contact-form__submit:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(139, 43, 175, 0.35);
+  box-shadow: 0 6px 16px rgba(78, 5, 50, 0.35);
   filter: brightness(1.05);
 }
 .contact-form__submit:active {
   transform: translateY(2px);
-  box-shadow: 0 2px 6px rgba(139, 43, 175, 0.2);
+  box-shadow: 0 2px 6px rgba(77, 7, 40, 0.2);
   filter: brightness(0.92);
 }/*# sourceMappingURL=main.css.map */

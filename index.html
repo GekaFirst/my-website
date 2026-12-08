@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="dark">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IT-компания Евгения Голеняка: ИИ, разработка, инфраструктура</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/script.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
@@ -18,151 +20,202 @@
 
     <a href="#main-content" class="skip-link">Перейти к основному контенту</a>
     
-    <header class="site-header">
-      <div class="site-header__title">IT-компания</div>
-      <nav class="site-header__nav" aria-label="Навигация по сайту">
-          <a class="site-header__link" href="#about-company">О компании</a>
-          <a class="site-header__link" href="#company-services">Наши задачи</a>
-          <a class="site-header__link" href="#tech-stack">Технологии и направления</a>
-          <a class="site-header__link" href="#gallery-section">Услуги и проекты</a>
-          <a class="site-header__link" href="#contact-form">Свяжитесь с нами</a>
-      </nav>
+    <header class="sticky top-0 z-50 border-gray-800">
+      <div class="w-full px-4 py-4 flex justify-between items-center gap-6">
+        <a href="#" class="site-header__title font-bold text-xl tracking-tight">IT-компания</a>
+        <nav aria-label="Навигация по сайту" class="hidden md:block">
+          <ul class="flex gap-6">
+            <li><a href="#about-company" class="hover:text-violet-400 font-medium transition-colors">О компании</a></li>
+            <li><a href="#company-services" class="hover:text-violet-400 font-medium transition-colors">Наши задачи</a></li>
+            <li><a href="#tech-stack" class="hover:text-violet-400 font-medium transition-colors">Технологии и направления</a></li>
+            <li><a href="#gallery-section" class="hover:text-violet-400 font-medium transition-colors">Услуги и проекты</a></li>
+            <li><a href="#contact-form" class="hover:text-violet-400 font-medium transition-colors">Свяжитесь с нами</a></li>
+            <button id="theme-toggle" class="theme-btn" aria-label="Переключить тему">🌙</button>
+          </ul>
+        </nav>
+      </div>
     </header>
 
-    <section class="hero">
-      <div class="hero__container">
-        <h1 class="hero__title">ИИ, разработка и инфраструктура — под ключ</h1>
-        <p class="hero__subtitle">Создаём решения, которые работают: от прототипов до внедрения и поддержки.</p>
-        <a href="#contact-form" class="hero__button">Обсудить проект</a>
+    <section class="py-20 px-4 text-center bg-violet-400 dark:bg-violet-800">
+      <div class="max-w-5xl mx-auto">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">ИИ, разработка и инфраструктура - под ключ</h1>
+        <p class="text-lg mb-8 max-w-2xl mx-auto">Создаём решения, которые работают: от прототипов до внедрения и поддержки.</p>
+        <a href="#contact-form" class="inline-block bg-violet-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-violet-700 shadow-lg transition-colors dark:bg-violet-500 dark:hover:bg-violet-600">Обсудить проект</a>
       </div>
     </section>
     
     <main class="content-area" id="main-content">
-      <section class="about-company" id="about-company">
-        <h2 class="about-company__title">О компании</h2>
-        <p class="about-company__text">Компания занимается разработкой и предоставлением услуг в сфере ИИ технологий и IT.</p>
+      <section id="about-company" class="about-company__title py-16 px-4" aria-labelledby="about-company-heading">
+        <h2 id="about-company-heading" class="text-3xl font-bold mb-8 text-center">О компании</h2>
+        <div class="max-w-3xl mx-auto">
+          <p class="text-lg leading-relaxed">Компания занимается разработкой и предоставлением услуг в сфере ИИ‑технологий и IT. Мы создаём решения под ключ: от прототипов до внедрения и поддержки. Наша цель - делать продукты, которые реально решают задачи бизнеса и удобны для пользователей.</p>
+        </div>
       </section>
 
-      <section class="company-services" id="company-services">
-        <h2 class="company-services__title">Наши задачи</h2>
-        <div class="company-services__wrapper">
-          <div class="company-services__grid">
-            <a href="#" class="company-card company-card--dev" aria-label="Разработка собственных проектов">
-              <img class="company-card__image" src="img/dev.jpg" alt="" loading="lazy">
-              <span class="company-card__title">Разработка собственных проектов</span>
-            </a>
-            
-            <a href="#" class="company-card company-card--servers" aria-label="Поддержка серверов">
-              <img class="company-card__image" src="img/servers.jpg" alt="" loading="lazy">
-              <span class="company-card__title">Поддержка серверов</span>
-            </a>
+      <section id="company-services" class="py-16 px-4" aria-labelledby="company-services-heading">
+        <h2 id="company-services-heading" class="company-services__title text-3xl font-bold text-center mb-12">Наши задачи</h2>
+        
+        <div class="company-services__wrapper max-w-6xl mx-auto">
+          <div class="company-services__grid gap-6">
+          <a href="#" aria-label="Разработка собственных проектов" class="company-card company-card--dev group relative flex flex-col overflow-hidden rounded-[24px] border border-gray-800 dark:border-gray-700 bg-white-900/50 hover:border-green-500 hover:-translate-y-3 hover:scale-103 hover:shadow-[0_20px_30px_rgba(0,0,0,0.18)] transition-all duration-500">
+            <img src="img/dev.jpg" alt="Разработка проектов" loading="lazy" class="w-full h-48 object-cover">
+            <div class="p-5">
+              <span class="block text-lg font-bold">Разработка собственных проектов</span>
+            </div>
+            <div class="absolute bottom-0 right-0 w-10 h-4 bg-green-500 dark:bg-green-600 -mb-1 -mr-1 transform origin-bottom-right transition-transform duration-300 group-hover:translate-x-1.5 skew-x-[-35deg]"></div>
+            <div class="absolute top-0 left-0 w-full h-1 bg-green-500 dark:bg-green-600"></div>
+          </a>
           
-            <a href="#" class="company-card company-card--ai" aria-label="Изучение и обучение ИИ">
-              <img class="company-card__image" src="img/al_ml.jpg" alt="" loading="lazy">
-              <span class="company-card__title">Изучение и обучение ИИ</span>
-            </a>
-          </div>
-         </div>
+          <a href="#" aria-label="Поддержка серверов" class="company-card company-card-- group relative flex flex-col overflow-hidden rounded-[24px] border border-gray-800 dark:border-gray-700 bg-white-900/50 hover:border-yellow-400 hover:-translate-y-3 hover:scale-103 hover:shadow-[0_20px_30px_rgba(0,0,0,0.18)] transition-all duration-500  delay-1">
+            <img src="img/servers.jpg" alt="Поддержка серверов" loading="lazy" class="w-full h-48 object-cover">
+            <div class="p-5">
+              <span class="block text-lg font-bold">Поддержка серверов</span>
+            </div>
+            <div class="absolute bottom-0 right-0 w-10 h-4 bg-yellow-400 dark:bg-yellow-500 -mb-1 -mr-1 transform origin-bottom-right transition-transform duration-300 group-hover:translate-x-1.5 skew-x-[-35deg]"></div>
+            <div class="absolute top-0 left-0 w-full h-1 bg-yellow-400 dark:bg-yellow-500"></div>
+          </a>
+
+          <a href="#" aria-label="Изучение и обучение ИИ" class="company-card company-card--ai group relative flex flex-col overflow-hidden rounded-[24px] border border-gray-800 dark:border-gray-700 bg-white-900/50 hover:border-red-500 hover:-translate-y-3 hover:scale-103 hover:shadow-[0_20px_30px_rgba(0,0,0,0.18)] transition-all duration-500 animate-fade-in-up delay-2">
+            <img src="img/al_ml.jpg" alt="ИИ и ML" loading="lazy" class="w-full h-48 object-cover">
+            <div class="p-5">
+              <span class="block text-lg font-bold">Изучение и обучение ИИ</span>
+            </div>
+            <div class="absolute bottom-0 right-0 w-10 h-4 bg-red-500 dark:bg-red-600 -mb-1 -mr-1 transform origin-bottom-right transition-transform duration-300 group-hover:translate-x-1.5 skew-x-[-35deg]"></div>
+            <div class="absolute top-0 left-0 w-full h-1 bg-red-500 dark:bg-red-600"></div>
+          </a>
+        </div>
       </section>
       
-      <section class="tech-stack" id="tech-stack" aria-labelledby="tech-stack-heading">
-        <h2 id="tech-stack-heading" class="tech-stack__title">Технологии и направления</h2>
+      <section id="tech-stack" class="py-16 px-4">
+        <h2 id="tech-stack-heading" class="tech-stack text-3xl font-bold mb-8 text-center">Технологии и направления</h2>
+        <p class="tech-stack text-center mb-8 max-w-2xl mx-auto">Наши ключевые направления и уровень владения технологиями</p>
         
-        <div class="tech-stack__wrapper">
-          <table class="tech-stack__table" aria-label="Таблица технологий и уровней владения">
-            <caption>Наши ключевые направления и уровень знаний</caption>
+        <div class="tech-stack__table tech-stack overflow-x-auto">
+          <table class="w-full border-collapse">
             <thead>
-              <tr>
-                <th scope="col">Направление</th>
-                <th scope="col">Технология</th>
-                <th scope="col">Уровень</th>
+              <tr class="tech-stack font-bold uppercase tracking-wider text-center">
+                <th scope="col" class="px-6 py-4">Направление</th>
+                <th scope="col" class="px-6 py-4">Технология</th>
+                <th scope="col" class="px-6 py-4">Уровень</th>
               </tr>
             </thead>
             <tbody>
-              <tr class="row-basic">
-                <td data-label="Направление">Разработка</td>
-                <td data-label="Технология">Веб-приложения</td>
-                <td data-label="Уровень">Базовый</td>
+              
+              <tr>
+                <td colspan="3" class="p-0">
+                  <div class="border-4 border-emerald-500 rounded-lg overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-lg hover:shadow-emerald-500/30">
+                    <div class="tech-stack grid grid-cols-1 md:grid-cols-3 text-center">
+                      <div class="px-6 py-5 text-sm font-medium">Разработка</div>
+                      <div class="px-6 py-5 text-sm font-medium">Веб-приложения</div>
+                      <div class="px-6 py-5 text-sm font-bold text-emerald-500">Базовый</div>
+                    </div>
+                  </div>
+                </td>
               </tr>
-              <tr class="row-medium">
-                <td data-label="Направление">Инфраструктура</td>
-                <td data-label="Технология">Поддержка серверов</td>
-                <td data-label="Уровень">Средний</td>
+              
+              <tr>
+                <td colspan="3" class="p-0">
+                  <div class="border-4 border-amber-400 rounded-lg overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-lg hover:shadow-amber-400/30">
+                    <div class="tech-stack grid grid-cols-1 md:grid-cols-3 text-center">
+                      <div class="px-6 py-5 text-sm font-medium">Инфраструктура</div>
+                      <div class="px-6 py-5 text-sm font-medium">Поддержка серверов</div>
+                      <div class="px-6 py-5 text-sm font-bold text-amber-400">Средний</div>
+                    </div>
+                  </div>
+                </td>
               </tr>
-              <tr class="row-advanced">
-                <td data-label="Направление">ИИ / ML</td>
-                <td data-label="Технология">Обучение моделей</td>
-                <td data-label="Уровень">Продвинутый</td>
+              
+              <tr>
+                <td colspan="3" class="p-0">
+                  <div class="border-4 border-red-500 rounded-lg overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-lg hover:shadow-red-500/30">
+                    <div class="tech-stack grid grid-cols-1 md:grid-cols-3 text-center">
+                      <div class="px-6 py-5 text-sm font-medium">ИИ / ML</div>
+                      <div class="px-6 py-5 text-sm font-medium">Обучение моделей</div>
+                      <div class="px-6 py-5 text-sm font-bold text-red-500">Продвинутый</div>
+                    </div>
+                  </div>
+                </td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <section class="gallery-section" id="gallery-section">
-        <h2 class="gallery-section__title">Услуги и проекты</h2>
+      <section id="gallery-section" class="py-16 px-4">
+        <h2 id="gallery-section-heading" class="gallery-section__title text-3xl font-bold mb-8 text-center">Услуги и проекты</h2>
         
-        <div class="gallery-wrapper">
-          <article class="card card-big area-big">
-            <div class="card-inner">
-              <h3>Комплексная разработка</h3>
-              <p>От идеи до релиза: проектирование, фронтенд, бэкенд, деплой и сопровождение.</p>
-            </div>
-          </article>
-          
-          <article class="card card-small area-small1">
-            <div class="card-inner">
-              <h3>UX/UI проектирование</h3>
-              <p>Делаем интерфейсы удобными и эффективными.</p>
-            </div>
-          </article>
-          
-          <article class="card card-small area-small2">
-            <div class="card-inner">
-              <h3>Фронтенд‑инжиниринг</h3>
-              <p>Семантичная вёрстка, модульные стили на SCSS и адаптивность.</p>
-            </div>
-          </article>
-          
-          <article class="card card-small area-small3">
-            <div class="card-inner">
-              <h3>Администрирование и поддержка</h3>
-              <p>Серверы, мониторинг, обновления и устранение инцидентов.</p>
-            </div>
-          </article>
-          
-          <article class="card card-small area-small4">
-            <div class="card-inner">
-              <h3>ИИ и ML-интеграции</h3>
-              <p>Подключение ИИ‑сервисов, внедрение ML-моделей и работа с API.</p>
-            </div>
-          </article>
+        <div class="services-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 max-w-7xl mx-auto" id="services-container">
         </div>
       </section>
 
-      <section class="contact-form" id="contact-form" aria-labelledby="contact-form-heading">
-        <h2 id="contact-form-heading" class="contact-form__title">Свяжитесь с нами</h2>
-        <form class="contact-form__body" aria-describedby="contact-form-help">
-          <p id="contact-form-help" class="contact-form__help-text">Заполните форму, и мы свяжемся с вами в течение 24 часов.</p>
-          <div class="contact-form__group">
-            <label class="contact-form__label" for="name">Ваше имя</label>
-            <input class="contact-form__input" type="text" id="name" name="name" autocomplete="name" placeholder="Как к вам обращаться?" required>
-            <span class="contact-form__error" aria-live="polite">Введите имя</span>
-          </div>
-
-          <div class="contact-form__group">
-            <label class="contact-form__label" for="email">Ваша почта</label>
-            <input class="contact-form__input" type="email" id="email" name="email" autocomplete="email" placeholder="example@mail.ru" required>
-            <span class="contact-form__error" aria-live="polite">Пожалуйста, введите корректный email</span>
-          </div>
-          
-          <button class="contact-form__submit" type="submit">Отправить заявку</button>
-        </form>
+      <section id="contact-form" class="py-16 px-4" aria-labelledby="contact-form-heading">
+        <h2 id="contact-form-heading" class="section-title text-3xl font-bold mb-10 text-center">Свяжитесь с нами</h2>
+        <p class="section-title text-center mb-8 max-w-2xl mx-auto" id="contact-form-help">Заполните форму, и мы свяжемся с вами в течение 24 часов.</p>
+        
+        <div class="max-w-md mx-auto">
+          <form class="section-title space-y-6 contact-form" action="#" method="POST" aria-describedby="contact-form-help">
+            <div>
+              <label for="name" class="block text-sm font-medium text-black-700 dark:text-black-300 mb-2">Ваше имя</label>
+              <input type="text" id="name" name="name" autocomplete="name" pattern="[А-Яа-яЁёA-Za-z\s\-]{2,}" class="w-full border border-gray-300 dark:border-gray-600 bg-white/5 dark:bg-white-800 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all placeholder:text-gray-400 dark:placeholder:text-gray-500" placeholder="Как к вам обращаться?" />
+            </div>
+            
+            <div>
+              <label for="email" class="block text-sm font-medium text-black-700 dark:text-black-300 mb-2">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" class="w-full border border-gray-300 dark:border-gray-600 bg-white/5 dark:bg-white-800 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all placeholder:text-gray-400 dark:placeholder:text-gray-500" placeholder="example@mail.com" />
+            </div>
+            
+            <div>
+              <label for="phone" class="block text-sm font-medium text-black-700 dark:text-black-300 mb-2">Телефон (необязательно)</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" pattern="[0-9+\s\-]{7,}" title="Введите номер телефона (только цифры, +, скобки и дефис)" class="w-full border border-gray-300 dark:border-gray-600 bg-white/5 dark:bg-white-800 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all placeholder:text-gray-400 dark:placeholder:text-gray-500" placeholder="+7 (999) 000-00-00" />
+            </div>
+            
+            <div>
+              <label for="message" class="block text-sm font-medium text-black-700 dark:text-black-300 mb-2">Сообщение</label>
+              <textarea id="message" name="message" rows="5" class="w-full border border-gray-300 dark:border-gray-600 bg-white/5 dark:bg-white-800 rounded-lg px-3 py-2 resize-y focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all placeholder:text-gray-400 dark:placeholder:text-gray-500" placeholder="Расскажите о задаче…"></textarea>
+            </div>
+            
+            <button type="submit" class="w-full bg-violet-600 hover:bg-violet-700 text-white font-semibold py-3 px-4 rounded-lg shadow-md transition-colors border-0">Отправить заявку</button>
+          </form>
+        </div>
       </section>
     </main>
       
-    <footer class="site-footer">
-      <p class="site-footer__copyright">&copy; 2026 Евгений Голеняк. Все права защищены.</p>
+    <footer class="bg-black-100 dark:bg-black-800 border-t border-black-400 dark:border-black-800 py-12">
+      <div class="container max-w-5xl mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="mb-6 md:mb-0">
+            <h3 class="text-xl font-bold mb-2">IT-компания Евгения Голеняка</h3>
+            <p class="text-sm">Разработка, ИИ и инфраструктура — под ключ. Решения, которые работают.</p>
+          </div>
+          <nav class="md:border-l md:border-r md:border-white-200 md:dark:border-white-700 md:pb-0 md:mb-0 pb-4 dark:md:border-white-700">
+            <ul class="space-y-2">
+              <li>
+                <a href="#about-company" class="text-white-700 hover:text-violet-600 dark:text-white-300 dark:hover:text-violet-400">О компании</a>
+              </li>
+              <li>
+                <a href="#company-services" class="text-white-700 hover:text-violet-600 dark:text-white-300 dark:hover:text-violet-400">Наши задачи</a>
+              </li>
+              <li>
+                <a href="#tech-stack" class="text-white-700 hover:text-violet-600 dark:text-white-300 dark:hover:text-violet-400">Технологии</a>
+              </li>
+              <li>
+                <a href="#gallery-section" class="text-white-700 hover:text-violet-600 dark:text-white-300 dark:hover:text-violet-400">Услуги и проекты</a>
+              </li>
+            </ul>
+          </nav>
+          
+          <div class="md:text-right">
+            <h4 class="text-lg font-bold mb-3">Контакты</h4>
+            <ul class="space-y-2 text-sm">
+              <li><span aria-hidden="true">✉️</span> Email: info@example.com</li>
+              <li><span aria-hidden="true">📞</span> Телефон: +7 (999) 123-45-67</li>
+              <li><span aria-hidden="true">📍</span> Москва, ул. Примерная, д. 1</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-8 border-t border-white-200 dark:border-white-700 text-center text-xs text-white-500 dark:text-white-500">&copy; 2026 IT-компания Евгения Голеняка. Все права защищены.</div>
+      </div>
     </footer>
   </body>
 </html>

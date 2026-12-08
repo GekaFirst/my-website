@@ -24,7 +24,7 @@ body {
   top: -40px;              /* Прячем за верхней границей экрана */
   left: 0;
   background-color: #fff;  /* Белый фон, чтобы перекрывать контент */
-  color: #b852e0;             /* Чёрный текст */
+  color: #a200ff;             /* Чёрный текст */
   padding: 8px 16px;       /* Отступы внутри ссылки */
   z-index: 9999;           /* Поверх всего остального */
   text-decoration: none;    /* Убираем подчёркивание по умолчанию */
@@ -33,7 +33,7 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid #ae00ff;
+  outline: 3px solid #8400ff;
   outline-offset: 4px;
 }
 
@@ -45,9 +45,9 @@ body {
 
 // --- Анимации ---
 @keyframes titleGlow {
-  0% { opacity: 0.6; text-shadow: 0 0 4px rgba(156, 39, 176, 0.4); }
-  50% { opacity: 1; text-shadow: 0 0 8px rgba(156, 39, 176, 0.7); }
-  100% { opacity: 0.6; text-shadow: 0 0 4px rgba(156, 39, 176, 0.4); }
+  0% { opacity: 0.6; text-shadow: 0 0 4px rgba(117, 15, 212, 0.89); }
+  50% { opacity: 1; text-shadow: 0 0 8px rgba(125, 6, 236, 0.7); }
+  100% { opacity: 0.6; text-shadow: 0 0 4px rgba(119, 10, 245, 0.4); }
 }
 
 @keyframes fadeInUp {
@@ -73,7 +73,7 @@ h2 {
   padding-bottom: 8px;
   margin-top: 32px;
   position: relative;
-  display: inline-block;     /* чтобы ширина была по тексту */
+  display: inline-block;
 
   &::after {
     content: "";

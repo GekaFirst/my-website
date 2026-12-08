@@ -5,18 +5,18 @@ $color-muted: #000000;
 $color-border: #ddd;
 
 // Акцентные цвета
-$color-primary: #9c27b0;
-$color-primary-dark: #8b2baf;
-$color-primary-light: #a148c4;
+$color-primary: #8e20f5;
+$color-primary-dark: #9900ff;
+$color-primary-light: #a569f5;
 
-// Статусные цвета
+// Статусные цвета (ТВОИ ЦВЕТА)
 $color-error: #e53935;
 $color-success: #43a047;
 
 // Формы и анимации
 $radius: 8px;
 $shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.06);
-$shadow-focus: 0 0 0 3px rgba(156, 39, 176, 0.15);
+$shadow-focus: 0 0 0 3px rgba(154, 2, 255, 0.15);
 $transition: 0.3s ease;
 $anim-speed: 0.3s;
 
@@ -27,50 +27,68 @@ $card-color-ai: #ff0000;
 
 // --- CSS-переменные для браузера (:root) ---
 :root {
+  // Базовые
   --color-bg: #{$color-bg};
   --color-text: #{$color-text};
   --color-muted: #{$color-muted};
   --color-border: #{$color-border};
 
+  // Акцентные
   --color-primary: #{$color-primary};
   --color-primary-dark: #{$color-primary-dark};
   --color-primary-light: #{$color-primary-light};
 
+  // Статусные (ТВОИ ЦВЕТА)
   --color-error: #{$color-error};
   --color-success: #{$color-success};
 
+  // Тени
   --shadow-sm: #{$shadow-sm};
   --shadow-focus: #{$shadow-focus};
 
+  // Карточки
   --card-color-servers: #{$card-color-servers};
   --card-color-ai: #{$card-color-ai};
   --card-color-dev: #{$card-color-dev};
+
+  // RGB версии для rgba() в тенях (рассчитаны по твоим HEX)
+  // Primary: #8e20f5 -> 142, 32, 245
+  --color-primary-rgb: 142, 32, 245;
+  
+  // Success: #43a047 -> 67, 160, 71
+  --color-success-rgb: 67, 160, 71;
+  
+  // Error: #e53935 -> 229, 57, 53
+  --color-error-rgb: 229, 57, 53;
 }
 
-// Переопределение ТОЛЬКО для тёмной темы
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #121212;
-    --color-text: #ffffff;
-    --color-muted: #ffffff;
-    --color-border: #333;
-
-    --color-primary: #ba68c8;
-    --color-primary-dark: #9c27b0;
-    --color-primary-light: #d185ff;
-
-    --color-error: #ef5350;
-    --color-success: #66bb6a;
-
-    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.3);
-    --shadow-focus: 0 0 0 3px rgba(186, 104, 200, 0.3);
-
-    --card-color-dev: #39cc7d;
-    --card-color-servers: #e69706;
-    --card-color-ai: #ff0000;
-  }
+html.dark {
+  --color-bg: #111827;
+  --color-text: #f3f4f6;
+  --color-muted: #9ca3af;   // приглушённый текст на тёмном
+  --color-border: #374151;  // видимая граница на тёмном
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.theme-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.theme-btn:hover {
+  background-color: rgba(124, 58, 237, 0.1);
+}
+
+// SCSS переменные для использования внутри mixins и других SCSS файлов
 $v-color-bg: $color-bg;
 $v-color-text: $color-text;
 $v-color-muted: $color-muted;
