@@ -14,9 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function setFieldState(input, state) {
     if (!input) return;
 
-    input.classList.remove(
-      'is-error', 'is-success'
-    );
+    input.classList.remove('is-error', 'is-success');
 
     if (state === 'error') {
       input.classList.add('is-error');
@@ -48,13 +46,13 @@ document.addEventListener('DOMContentLoaded', () => {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
 
-    const name = nameInput?.value.trim() || '';
+    const name = formatName(nameInput?.value ?? '');
     const email = emailInput?.value.trim() || '';
 
     // 0. Удаляем старые сообщения и сбрасываем подсветку
     document.querySelector('.name-error')?.remove();
     document.querySelector('.email-error')?.remove();
-    document.querySelector('.success-msg')?.remove();
+    document.querySelector('.success-row')?.remove();
     setFieldState(nameInput, null);
     setFieldState(emailInput, null);
 
@@ -92,12 +90,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Сообщение об успехе
     const successMsg = document.createElement('div');
-    successMsg.className = 'success-msg mt-4 p-3 bg-green-100 text-green-800 rounded-lg dark:bg-green-900/20 dark:text-green-300';
+    successMsg.className = 'success-msg text-green-800 font-medium dark:text-green-300';
     successMsg.textContent = `Спасибо, ${name}! Мы получили вашу заявку.`;
-    form.after(successMsg);
+
+    // Аватарка-инициал: первая буква имени в круге
+    const avatar = document.createElement('div');
+    avatar.className = 'success-avatar w-9 h-9 shrink-0 rounded-full bg-violet-600 text-white flex items-center justify-center font-bold text-lg';
+    avatar.textContent = name.at(0).toUpperCase();
+
+    // Плашка и сообщение в общем контейнере
+    const successRow = document.createElement('div');
+    successRow.className = 'success-row mt-4 p-3 bg-green-100 dark:bg-green-900/20 rounded-lg flex items-center gap-3';
+    successRow.append(avatar, successMsg);
+
+    form.after(successRow);
 
     console.log('Отправлено из формы:', { name, email, timestamp: new Date() });
   });
+
 
   const cards = document.querySelectorAll('.company-card');
   console.log('Всего услуг:', cards.length);
@@ -106,10 +116,10 @@ document.addEventListener('DOMContentLoaded', () => {
   console.log('Тёмная тема активна:', isDark);
 });
 
-
+// ============================================================
+// Переключатель темы
+// ============================================================
 const themeToggle = document.getElementById('theme-toggle');
-const moon = '🌙';
-const sun = '☀️';
 
 function applyTheme(isDark) {
   document.documentElement.classList.toggle('dark', isDark);
@@ -130,7 +140,9 @@ themeToggle.addEventListener('click', () => {
   applyTheme(isDark);
 });
 
-// --- Данные услуг ---
+// ============================================================
+// Данные услуг
+// ============================================================
 const services = [
   {
     title: 'Комплексная разработка',
@@ -160,8 +172,13 @@ const services = [
   }
 ];
 
-// --- Функция: создаёт ОДНУ карточку из объекта ---
-const createCard = (service) => {
+// ============================================================
+// Рендер каталога
+// ============================================================
+
+// Функция: создаёт ОДНУ карточку из объекта.
+// Индекс приходит параметром от forEach — без indexOf
+const createCard = (service, index) => {
   // Параметры по умолчанию: если цвет не указан — violet, если big не указан — false
   const color = service.color || 'violet';
   const big = service.big || false;
@@ -179,46 +196,148 @@ const createCard = (service) => {
         <h3 class="${big ? 'text-2xl mb-3' : 'text-xl mb-2'} font-bold group-hover:text-${color}-600 transition-colors">${service.title}</h3>
         <p class="text-sm leading-relaxed">${service.description}</p>
       </div>
-      <button type="button" class="card__more mt-2 ${big ? 'mt-auto pt-4 border-t border-white/20' : ''} text-${color}-600 font-medium group-hover:text-${color}-400 transition-colors cursor-pointer" data-index="${services.indexOf(service)}">→ Подробнее</button>
+      <button type="button" class="card__more mt-2 ${big ? 'mt-auto pt-4 border-t border-white/20' : ''} text-${color}-600 font-medium group-hover:text-${color}-400 transition-colors cursor-pointer" data-index="${index}">→ Подробнее</button>
     </div>
   `;
 
   return el;
 };
 
-// --- Рендер: цикл из прошлой темы + функция из этой ---
+// forEach передаёт и элемент, и его индекс
 const servicesContainer = document.getElementById('services-container');
+const searchInput = document.getElementById('service-search');
 
-for (const service of services) {
-  servicesContainer.appendChild(createCard(service));
+// Рендерит список услуг: сначала чистит контейнер, потом наполняет
+function renderServices(list) {
+  servicesContainer.innerHTML = ''; // стираем старые карточки
+
+  list.forEach((service) => {
+    // индекс берём из НАСТОЯЩЕГО массива services — он важен для счётчика
+    const index = services.indexOf(service);
+    servicesContainer.appendChild(createCard(service, index));
+  });
 }
 
-// --- Модальное окно: создаём один раз, прячем классом hidden ---
+// Первый показ — все услуги
+renderServices(services);
+
+// Живой поиск: на каждый символ перерисовываем каталог
+searchInput.addEventListener('input', () => {
+  const query = searchInput.value.trim().toLowerCase();
+
+  const filtered = services.filter(service =>
+    service.title.toLowerCase().includes(query)
+  );
+
+  renderServices(filtered);
+});
+
+// ============================================================
+// Модальное окно: создаём один раз, прячем классом hidden
+// ============================================================
 const modal = document.createElement('div');
 modal.className = 'modal fixed inset-0 z-50 bg-black/50 hidden items-center justify-center p-4';
 modal.innerHTML = `
   <div class="modal-box bg-white dark:bg-gray-800 rounded-xl p-6 max-w-md w-full shadow-2xl">
     <h3 class="modal-title text-2xl font-bold mb-3"></h3>
-    <p class="modal-desc text-gray-700 dark:text-gray-300 leading-relaxed mb-6"></p>
+    <p class="modal-desc text-gray-700 dark:text-gray-300 leading-relaxed mb-4"></p>
+    <p class="modal-views text-sm text-gray-500 dark:text-gray-400 mb-6"></p>
     <button type="button" class="modal-close bg-violet-600 hover:bg-violet-700 text-white font-semibold py-2 px-5 rounded-lg transition-colors">Закрыть</button>
   </div>
 `;
 document.body.append(modal);
 
-// --- Открытие: ловим клики на всём контейнере карточек ---
+// ============================================================
+// Замыкания: счётчики просмотров с сохранением в localStorage
+// ============================================================
+
+// Каждый вызов createCounter создаёт новое замыкание
+// со своей личной переменной count, недоступной снаружи.
+// При создании читаем сохранённое значение из хранилища —
+// это происходит один раз, на каждый клик не тратимся
+function createCounter(key) {
+  let count = Number(localStorage.getItem(key)) || 0;
+
+  return function () {
+    count++;
+    localStorage.setItem(key, count);
+    return count;
+  };
+}
+
+// Каждая услуга — свой ключ: 'service-views-0', 'service-views-1'...
+// let, а не const: сброс статистики пересоздаёт массив
+let viewCounters = services.map((service, index) =>
+  createCounter(`service-views-${index}`)
+);
+
+// Сброс статистики: чистим хранилище и пересоздаём счётчики с нуля
+function resetViewStats() {
+  services.forEach((service, index) => {
+    localStorage.removeItem(`service-views-${index}`);
+  });
+
+  viewCounters = services.map((service, index) =>
+    createCounter(`service-views-${index}`)
+  );
+}
+
+// ============================================================
+// Открытие и закрытие модалки
+// ============================================================
+
+// Единственная точка открытия: счётчик + наполнение + показ
+function openService(index) {
+  const service = services[index];
+
+  // Счётчик — замыкание: count живёт внутри него
+  const opened = viewCounters[index]();
+
+  const message = `Услугу «${service.title}» открывали ${opened} ${getViewWord(opened)}`;
+  
+  console.log(message);
+
+  modal.querySelector('.modal-title').textContent = service.title;
+  modal.querySelector('.modal-desc').textContent = service.description;
+  modal.querySelector('.modal-views').textContent = message;
+
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+// «  иван  петров  » → «Иван Петров»
+function formatName(raw) {
+  const words = raw
+    .trim()                      // убрать пробелы по краям
+    .split(' ')                  // разрезать на слова
+    .filter(word => word !== '') // выкинуть пустые куски (от двойных пробелов)
+    .map(word => word[0].toUpperCase() + word.slice(1)); // Первая — большая
+
+  return words.join(' ');        // склеить обратно
+}
+
+// Выбирает правильное слово: «раз» или «раза»
+function getViewWord(n) {
+  const last = n % 10;         // последняя цифра
+  const lastTwo = n % 100;     // две последние цифры
+
+  // 11, 12, 13, 14 — исключения, всегда «раз»
+  if (lastTwo >= 11 && lastTwo <= 14) return 'раз';
+
+  if (last === 1) return 'раз';
+  if (last >= 2 && last <= 4) return 'раза';
+  return 'раз';
+}
+
+// Делегирование: ловим клики на всём контейнере карточек
 servicesContainer.addEventListener('click', (e) => {
   const btn = e.target.closest('.card__more');
   if (!btn) return; // кликнули не по кнопке — выходим
 
-  const service = services[Number(btn.dataset.index)];
-  modal.querySelector('.modal-title').textContent = service.title;
-  modal.querySelector('.modal-desc').textContent = service.description;
-
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
+  openService(Number(btn.dataset.index));
 });
 
-// --- Закрытие: крестик, фон, Esc ---
+// Закрытие: крестик, фон, Esc
 const closeModal = () => {
   modal.classList.add('hidden');
   modal.classList.remove('flex');

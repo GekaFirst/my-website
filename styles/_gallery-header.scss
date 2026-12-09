@@ -37,6 +37,32 @@
   }
 }
 
+/* Поле поиска услуг */
+:root {
+  --input-border: #030d25;
+}
+
+html.dark {
+  --input-border: #dce2e7;
+}
+
+#service-search {
+  border: 2px solid var(--input-border);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  animation: fadeInUp 0.8s ease 0.4s both;
+}
+
+#service-search::placeholder {
+  color: var(--color-muted);
+}
+
+#service-search:focus {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-focus);
+  outline: none;
+}
+
 /* ВОЛНА: большая карточка — первая, остальные — по очереди */
 .card:nth-child(1) { animation-delay: 0.5s; }
 .card:nth-child(2) { animation-delay: 0.6s; }
